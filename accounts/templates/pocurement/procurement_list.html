@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procurement Management | SmartChain</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #14243d;
+            position: fixed;
+            padding: 28px 18px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            color: #35d0ba;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dce5f2;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 9px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #263d5e;
+            color: #35d0ba;
+        }
+
+        .main {
+            margin-left: 230px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            color: #14243d;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            color: #718096;
+        }
+
+        .add-btn {
+            background: #167dce;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #172b4d12;
+            border-left: 5px solid #167dce;
+        }
+
+        .stat-card:nth-child(2) { border-color: #e6a23c; }
+        .stat-card:nth-child(3) { border-color: #7b61d1; }
+        .stat-card:nth-child(4) { border-color: #20a477; }
+        .stat-card:nth-child(5) { border-color: #e45b65; }
+
+        .stat-card p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #14243d;
+            font-size: 25px;
+        }
+
+        .panel {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #172b4d12;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            margin-bottom: 18px;
+            color: #14243d;
+        }
+
+        .filter-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 11px;
+            border: 1px solid #d6deea;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-btn, .reset-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filter-btn {
+            background: #167dce;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #e8edf4;
+            color: #263449;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th {
+            background: #edf3fa;
+            color: #34445b;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f8fbff;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #edf0f5;
+        }
+
+        .status.Pending { background: #fff1d6; color: #a66a00; }
+        .status.Approved { background: #e6e0ff; color: #6046b5; }
+        .status.Ordered { background: #dcecff; color: #1766ad; }
+        .status.Delivered { background: #d9f5e8; color: #168253; }
+        .status.Cancelled { background: #ffe0e0; color: #c03939; }
+
+        .action {
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 9px;
+            font-size: 13px;
+        }
+
+        .edit { color: #167dce; }
+        .delete { color: #dc4545; }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #718096;
+        }
+
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 420px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>SmartChain</h2>
+        <a href="/">Dashboard</a>
+        <a href="/suppliers/">Suppliers</a>
+        <a href="/urban-mining/">Urban Mining</a>
+        <a href="/procurement/" class="active">Procurement</a>
+        <a href="/inventory/">Inventory</a>
+        <a href="/logistics/">Logistics</a>
+        <a href="/manufacturing/">Manufacturing</a>
+        <a href="/customer-service/">Customer Service</a>
+        <a href="/ml/">ML Analytics</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Procurement Management</h1>
+                <p>Manage purchase orders, suppliers and purchasing costs.</p>
+            </div>
+
+            <a href="{% url 'add_procurement' %}" class="add-btn">
+                + Add Purchase Order
+            </a>
+        </div>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Orders</p>
+                <h2>{{ total_orders }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Orders</p>
+                <h2>{{ pending_count }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Ordered</p>
+                <h2>{{ ordered_count }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Delivered</p>
+                <h2>{{ delivered_count }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Purchase Value</p>
+                <h2>₹{{ total_purchase_value|floatformat:2 }}</h2>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Search and Filter Orders</h2>
+
+            <form method="GET" action="{% url 'procurement_list' %}" class="filter-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search item or supplier..."
+                    value="{{ search_query }}"
+                >
+
+                <select name="status">
+                    <option value="">All Statuses</option>
+                    <option value="Pending" {% if selected_status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="Approved" {% if selected_status == "Approved" %}selected{% endif %}>Approved</option>
+                    <option value="Ordered" {% if selected_status == "Ordered" %}selected{% endif %}>Ordered</option>
+                    <option value="Delivered" {% if selected_status == "Delivered" %}selected{% endif %}>Delivered</option>
+                    <option value="Cancelled" {% if selected_status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                </select>
+
+                <button type="submit" class="filter-btn">Search</button>
+
+                <a href="{% url 'procurement_list' %}" class="reset-btn">Reset</a>
+
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Purchase Orders</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Supplier</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Total Amount</th>
+                            <th>Order Date</th>
+                            <th>Expected Delivery</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in records %}
+                        <tr>
+                            <td>{{ record.item_name }}</td>
+                            <td>{{ record.supplier_name }}</td>
+                            <td>{{ record.quantity }}</td>
+                            <td>₹{{ record.unit_price }}</td>
+                            <td>₹{{ record.total_amount }}</td>
+                            <td>{{ record.order_date|date:"d-m-Y" }}</td>
+                            <td>{{ record.expected_delivery|date:"d-m-Y" }}</td>
+                            <td>
+                                <span class="status {{ record.status }}">
+                                    {{ record.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'edit_procurement' record.id %}" class="action edit">Edit</a>
+                                <a href="{% url 'delete_procurement' record.id %}" class="action delete">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="empty">
+                                No purchase orders found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+
+
+

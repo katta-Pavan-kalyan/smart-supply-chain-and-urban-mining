@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px;
+}
+
+.header {
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.header p {
+    margin: 0;
+    color: #dbeafe;
+}
+
+.add-btn {
+    background: white;
+    color: #1d4ed8;
+    padding: 13px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #dbeafe;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.card p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.card h2 {
+    color: #172554;
+    font-size: 30px;
+    margin: 12px 0 0;
+}
+
+.table-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    overflow-x: auto;
+}
+
+.table-card h2 {
+    color: #172554;
+    margin: 0 0 22px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+thead {
+    background: #eff6ff;
+}
+
+th {
+    color: #1e3a8a;
+    text-align: left;
+    padding: 15px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.planned {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status.on-hold,
+.status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.action {
+    display: inline-block;
+    padding: 8px 11px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 2px;
+}
+
+.edit {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delete {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 22px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Manufacturing Management</h1>
+            <p>Manage production activities, raw materials and manufacturing progress.</p>
+        </div>
+
+        <a href="/manufacturing/add/" class="add-btn">
+            + Add New Production
+        </a>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total Production</p>
+            <h2>{{ productions|length }}</h2>
+        </div>
+
+        <div class="card">
+            <p>In Progress</p>
+            <h2>{{ in_progress_count|default:"0" }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Completed</p>
+            <h2>{{ completed_count|default:"0" }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Planned</p>
+            <h2>{{ planned_count|default:"0" }}</h2>
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <h2>Production Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Raw Material</th>
+                    <th>Required Quantity</th>
+                    <th>Production Quantity</th>
+                    <th>Start Date</th>
+                    <th>Expected Completion</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for production in productions %}
+
+                <tr>
+                    <td><strong>{{ production.product_name }}</strong></td>
+                    <td>{{ production.raw_material }}</td>
+                    <td>{{ production.required_quantity }}</td>
+                    <td>{{ production.production_quantity }}</td>
+                    <td>{{ production.start_date }}</td>
+                    <td>{{ production.expected_completion }}</td>
+
+                    <td>
+                        <span class="status {{ production.status|lower|cut:' ' }}">
+                            {{ production.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a href="/manufacturing/edit/{{ production.id }}/"
+                           class="action edit">Edit</a>
+
+                        <a href="/manufacturing/delete/{{ production.id }}/"
+                           class="action delete">Delete</a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="empty">
+                        No production records available.
+                        Click Add New Production to get started.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
+
+

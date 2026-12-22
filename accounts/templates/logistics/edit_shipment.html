@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Shipment</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    padding: 35px 20px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 30px;
+    border-radius: 14px 14px 0 0;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #dbeafe;
+}
+
+.form-card {
+    background: white;
+    padding: 35px;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 8px 25px rgba(15,23,42,.08);
+}
+
+.section-title {
+    color: #1e3a8a;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 10px 0 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.save {
+    background: #2563eb;
+    color: white;
+}
+
+.save:hover {
+    background: #1d4ed8;
+}
+
+.back {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 22px;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>✏️ Edit Shipment</h1>
+        <p>Logistics Management System | Update shipment information</p>
+    </div>
+
+    <div class="form-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="section-title">Shipment Information</div>
+
+            <div class="grid">
+
+                <div class="form-group">
+                    <label>Shipment Name</label>
+                    <input type="text" name="shipment_name"
+                    value="{{ shipment.shipment_name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tracking Number</label>
+                    <input type="text" name="tracking_number"
+                    value="{{ shipment.tracking_number }}" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Transport Mode</label>
+                    <select name="transport_mode" required>
+                        <option value="Road" {% if shipment.transport_mode == "Road" %}selected{% endif %}>Road</option>
+                        <option value="Rail" {% if shipment.transport_mode == "Rail" %}selected{% endif %}>Rail</option>
+                        <option value="Air" {% if shipment.transport_mode == "Air" %}selected{% endif %}>Air</option>
+                        <option value="Sea" {% if shipment.transport_mode == "Sea" %}selected{% endif %}>Sea</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="section-title">Transportation Details</div>
+
+            <div class="grid">
+
+                <div class="form-group">
+                    <label>Source</label>
+                    <input type="text" name="source"
+                    value="{{ shipment.source }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input type="text" name="destination"
+                    value="{{ shipment.destination }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Dispatch Date</label>
+                    <input type="date" name="dispatch_date"
+                    value="{{ shipment.dispatch_date|date:'Y-m-d' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Expected Delivery</label>
+                    <input type="date" name="expected_delivery"
+                    value="{{ shipment.expected_delivery|date:'Y-m-d' }}" required>
+                </div>
+
+            </div>
+
+            <div class="section-title">Shipment Status</div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Pending" {% if shipment.status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="Dispatched" {% if shipment.status == "Dispatched" %}selected{% endif %}>Dispatched</option>
+                    <option value="In Transit" {% if shipment.status == "In Transit" %}selected{% endif %}>In Transit</option>
+                    <option value="Delivered" {% if shipment.status == "Delivered" %}selected{% endif %}>Delivered</option>
+                    <option value="Cancelled" {% if shipment.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn save">
+                    ✓ Update Shipment
+                </button>
+
+                <a href="/logistics/" class="btn back">
+                    ← Back to Logistics
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="footer">
+        Digital Supply Chain Management System
+    </div>
+
+</div>
+</body>
+</html>
+
+

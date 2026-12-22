@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartChain - ML Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f1f5f9; font-family: Arial, sans-serif; }
+        .header { background: #172554; color: white; padding: 25px; }
+        .main { max-width: 950px; margin: 30px auto; }
+        .card { border: none; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+        .result { background: #dcfce7; color: #166534; padding: 15px; border-radius: 8px; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h2>SmartChain ML Analytics</h2>
+    <p>AI-Powered Digital Supply Chain Management</p>
+</div>
+<div class="container main">
+    <div class="card p-4">
+        <h4>Demand Forecasting</h4>
+        <p>Predict the next month's product demand.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prediction_type" value="demand">
+            <button class="btn btn-primary">Predict Demand</button>
+        </form>
+        {% if demand_result != None %}
+        <div class="result">Predicted Demand: {{ demand_result }} units</div>
+        {% endif %}
+    </div>
+    <div class="card p-4">
+        <h4>Inventory Prediction</h4>
+        <p>Predict the next month's available stock.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prediction_type" value="inventory">
+            <button class="btn btn-success">Predict Inventory</button>
+        </form>
+        {% if inventory_result != None %}
+        <div class="result">Predicted Inventory: {{ inventory_result }} units</div>
+        {% endif %}
+    </div>
+    <div class="card p-4">
+        <h4>Supplier Evaluation</h4>
+        <p>Evaluate suppliers using their performance details.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prediction_type" value="supplier">
+            <label class="form-label">Supplier Rating (1-5)</label>
+            <input type="number" step="0.1" min="1" max="5" name="rating" class="form-control mb-3" required>
+            <label class="form-label">Delivery Performance (%)</label>
+            <input type="number" step="0.1" min="0" max="100" name="delivery" class="form-control mb-3" required>
+            <label class="form-label">Product Quality (%)</label>
+            <input type="number" step="0.1" min="0" max="100" name="quality" class="form-control mb-3" required>
+            <label class="form-label">Cost Score (lower is better)</label>
+            <input type="number" step="0.1" min="0" name="cost" class="form-control mb-3" required>
+            <button class="btn btn-warning">Evaluate Supplier</button>
+        </form>
+        {% if supplier_result %}
+        <div class="result">Supplier Evaluation: {{ supplier_result }}</div>
+        {% endif %}
+    </div>
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    <a href="/" class="btn btn-secondary">Back to Main Dashboard</a>
+</div>
+</body>
+</html>

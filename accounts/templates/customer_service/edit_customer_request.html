@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Customer Request</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        form {
+            background: white;
+            padding: 25px;
+            width: 450px;
+            border-radius: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 9px;
+            margin-top: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #172554;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Edit Customer Request</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Customer Name:</label>
+    <input type="text" name="customer_name"
+           value="{{ record.customer_name }}" required>
+
+    <br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email"
+           value="{{ record.email }}" required>
+
+    <br><br>
+
+    <label>Phone:</label>
+    <input type="text" name="phone"
+           value="{{ record.phone }}" maxlength="15" required>
+
+    <br><br>
+
+    <label>Request Type:</label>
+    <select name="request_type">
+        <option value="Enquiry" {% if record.request_type == 'Enquiry' %}selected{% endif %}>Enquiry</option>
+        <option value="Complaint" {% if record.request_type == 'Complaint' %}selected{% endif %}>Complaint</option>
+        <option value="Feedback" {% if record.request_type == 'Feedback' %}selected{% endif %}>Feedback</option>
+        <option value="Support" {% if record.request_type == 'Support' %}selected{% endif %}>Support</option>
+    </select>
+
+    <br><br>
+
+    <label>Subject:</label>
+    <input type="text" name="subject"
+           value="{{ record.subject }}" required>
+
+    <br><br>
+
+    <label>Description:</label>
+    <textarea name="description" rows="4" required>{{ record.description }}</textarea>
+
+    <br><br>
+
+    <label>Priority:</label>
+    <select name="priority">
+        <option value="Low" {% if record.priority == 'Low' %}selected{% endif %}>Low</option>
+        <option value="Medium" {% if record.priority == 'Medium' %}selected{% endif %}>Medium</option>
+        <option value="High" {% if record.priority == 'High' %}selected{% endif %}>High</option>
+    </select>
+
+    <br><br>
+
+    <label>Status:</label>
+    <select name="status">
+        <option value="Open" {% if record.status == 'Open' %}selected{% endif %}>Open</option>
+        <option value="In Progress" {% if record.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+        <option value="Resolved" {% if record.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+        <option value="Closed" {% if record.status == 'Closed' %}selected{% endif %}>Closed</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Update Customer Request</button>
+
+</form>
+
+<br>
+
+<a href="/customer-service/">Back to Customer Service</a>
+
+</body>
+</html>

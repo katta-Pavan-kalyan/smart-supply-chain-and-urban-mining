@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Procurement Management</title>
+</head>
+<body>
+
+    <h1>PROCUREMENT MANAGEMENT</h1>
+
+    <h2>Purchase Orders</h2>
+
+    <a href="/procurement/add/">Add New Purchase Order</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Item Name</th>
+            <th>Supplier</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Total Amount</th>
+            <th>Order Date</th>
+            <th>Expected Delivery</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.item_name }}</td>
+            <td>{{ record.supplier_name }}</td>
+            <td>{{ record.quantity }}</td>
+            <td>{{ record.unit_price }}</td>
+            <td>{{ record.total_amount }}</td>
+            <td>{{ record.order_date }}</td>
+            <td>{{ record.expected_delivery }}</td>
+            <td>{{ record.status }}</td>
+            <td>
+                <a href="{% url 'edit_procurement' record.id %}">Edit</a>
+                |
+                <a href="{% url 'delete_procurement' record.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="9">No purchase orders registered yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
+

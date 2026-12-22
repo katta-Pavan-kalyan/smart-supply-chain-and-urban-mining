@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Production</title>
+</head>
+<body>
+
+    <h1>Edit Production</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Product Name:</label><br>
+        <input type="text" name="product_name"
+               value="{{ record.product_name }}" required>
+        <br><br>
+
+        <label>Raw Material:</label><br>
+        <input type="text" name="raw_material"
+               value="{{ record.raw_material }}" required>
+        <br><br>
+
+        <label>Required Quantity:</label><br>
+        <input type="number" name="required_quantity"
+               step="0.01" min="0"
+               value="{{ record.required_quantity }}" required>
+        <br><br>
+
+        <label>Production Quantity:</label><br>
+        <input type="number" name="production_quantity"
+               step="0.01" min="0"
+               value="{{ record.production_quantity }}" required>
+        <br><br>
+
+        <label>Start Date:</label><br>
+        <input type="date" name="start_date"
+               value="{{ record.start_date|date:'Y-m-d' }}" required>
+        <br><br>
+
+        <label>Expected Completion:</label><br>
+        <input type="date" name="expected_completion"
+               value="{{ record.expected_completion|date:'Y-m-d' }}" required>
+        <br><br>
+
+        <label>Status:</label><br>
+        <select name="status">
+            <option value="Planned" {% if record.status == 'Planned' %}selected{% endif %}>Planned</option>
+            <option value="In Progress" {% if record.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Completed" {% if record.status == 'Completed' %}selected{% endif %}>Completed</option>
+            <option value="On Hold" {% if record.status == 'On Hold' %}selected{% endif %}>On Hold</option>
+            <option value="Cancelled" {% if record.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Update Production</button>
+
+    </form>
+
+    <br>
+
+    <a href="/manufacturing/">Back to Manufacturing</a>
+
+</body>
+</html>

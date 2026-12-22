@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Production</title>
+</head>
+<body>
+
+    <h1>Delete Production</h1>
+
+    <p>Are you sure you want to delete this production record?</p>
+
+    <h3>{{ record.product_name }}</h3>
+
+    <p>Raw Material: {{ record.raw_material }}</p>
+    <p>Required Quantity: {{ record.required_quantity }}</p>
+    <p>Production Quantity: {{ record.production_quantity }}</p>
+    <p>Status: {{ record.status }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <br>
+
+    <a href="/manufacturing/">Cancel</a>
+
+</body>
+</html>

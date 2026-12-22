@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        .low {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .out {
+            color: red;
+            font-weight: bold;
+        }
+
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Inventory Management</h1>
+
+<a href="/inventory/add/">+ Add New Inventory</a>
+
+<br><br>
+
+<table>
+    <tr>
+        <th>Item Name</th>
+        <th>Category</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+        <th>Warehouse</th>
+        <th>Minimum Stock</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for record in records %}
+    <tr>
+        <td>{{ record.item_name }}</td>
+        <td>{{ record.category }}</td>
+        <td>{{ record.quantity }}</td>
+        <td>{{ record.unit }}</td>
+        <td>{{ record.warehouse }}</td>
+        <td>{{ record.minimum_stock }}</td>
+
+        <td>
+            {% if record.status == 'Low Stock' %}
+                <span class="low">{{ record.status }}</span>
+            {% elif record.status == 'Out of Stock' %}
+                <span class="out">{{ record.status }}</span>
+            {% else %}
+                <span class="available">{{ record.status }}</span>
+            {% endif %}
+        </td>
+
+        <td>
+            <a href="{% url 'edit_inventory' record.id %}">Edit</a>
+            |
+            <a href="{% url 'delete_inventory' record.id %}">Delete</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="8">No inventory records available.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete E-Waste Collection</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #b91c1c;
+        }
+
+        button {
+            background: #dc2626;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Delete E-Waste Collection</h2>
+
+    <p>Are you sure you want to delete
+        <strong>{{ record.source_name }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a href="/urban-mining/">Cancel</a>
+    </form>
+
+</div>
+
+</body>
+</html>

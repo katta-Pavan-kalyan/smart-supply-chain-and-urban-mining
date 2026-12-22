@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Purchase Order | SmartChain</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            position: fixed;
+            background: #14243d;
+            padding: 28px 18px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            color: #35d0ba;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px;
+            margin-bottom: 9px;
+            color: #dce5f2;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #263d5e;
+            color: #35d0ba;
+        }
+
+        .main {
+            margin-left: 230px;
+            padding: 35px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #14243d;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718096;
+        }
+
+        .form-card {
+            max-width: 850px;
+            background: white;
+            padding: 30px;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px #172b4d12;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #34445b;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d6deea;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #167dce;
+            box-shadow: 0 0 0 3px #167dce20;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .save-btn {
+            background: #167dce;
+            color: white;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: #e8edf4;
+            color: #263449;
+            padding: 13px 23px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>SmartChain</h2>
+    <a href="/">Dashboard</a>
+    <a href="/suppliers/">Suppliers</a>
+    <a href="/urban-mining/">Urban Mining</a>
+    <a href="/procurement/" class="active">Procurement</a>
+    <a href="/inventory/">Inventory</a>
+    <a href="/logistics/">Logistics</a>
+    <a href="/manufacturing/">Manufacturing</a>
+    <a href="/customer-service/">Customer Service</a>
+    <a href="/ml/">ML Analytics</a>
+</aside>
+
+<main class="main">
+
+    <div class="heading">
+        <h1>Edit Purchase Order</h1>
+        <p>Update the purchase order information.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" name="item_name"
+                           value="{{ record.item_name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Supplier Name</label>
+                    <input type="text" name="supplier_name"
+                           value="{{ record.supplier_name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" name="quantity"
+                           step="0.01" min="0.01"
+                           value="{{ record.quantity }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Unit Price (₹)</label>
+                    <input type="number" name="unit_price"
+                           step="0.01" min="0"
+                           value="{{ record.unit_price }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Order Date</label>
+                    <input type="date" name="order_date"
+                           value="{{ record.order_date|date:'Y-m-d' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Expected Delivery</label>
+                    <input type="date" name="expected_delivery"
+                           value="{{ record.expected_delivery|date:'Y-m-d' }}" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Order Status</label>
+                    <select name="status" required>
+                        <option value="Pending" {% if record.status == "Pending" %}selected{% endif %}>Pending</option>
+                        <option value="Approved" {% if record.status == "Approved" %}selected{% endif %}>Approved</option>
+                        <option value="Ordered" {% if record.status == "Ordered" %}selected{% endif %}>Ordered</option>
+                        <option value="Delivered" {% if record.status == "Delivered" %}selected{% endif %}>Delivered</option>
+                        <option value="Cancelled" {% if record.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="save-btn">
+                    Update Purchase Order
+                </button>
+
+                <a href="{% url 'procurement_list' %}" class="back-btn">
+                    Back to Procurement
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
+

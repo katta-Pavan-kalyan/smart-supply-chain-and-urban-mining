@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Purchase Order</title>
+</head>
+<body>
+
+    <h1>Add New Purchase Order</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Item Name:</label><br>
+        <input type="text" name="item_name" required>
+        <br><br>
+
+        <label>Supplier Name:</label><br>
+        <input type="text" name="supplier_name" required>
+        <br><br>
+
+        <label>Quantity:</label><br>
+        <input type="number" name="quantity" step="0.01" min="0.01" required>
+        <br><br>
+
+        <label>Unit Price:</label><br>
+        <input type="number" name="unit_price" step="0.01" min="0" required>
+        <br><br>
+
+        <label>Order Date:</label><br>
+        <input type="date" name="order_date" required>
+        <br><br>
+
+        <label>Expected Delivery:</label><br>
+        <input type="date" name="expected_delivery" required>
+        <br><br>
+
+        <label>Status:</label><br>
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Ordered">Ordered</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Save Purchase Order</button>
+
+    </form>
+
+    <br>
+
+    <a href="/procurement/">Back to Procurement</a>
+
+</body>
+</html>

@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistics Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    padding: 30px;
+    border-radius: 14px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+.add-btn {
+    background: white;
+    color: #1d4ed8;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15,23,42,.05);
+    border-left: 5px solid #2563eb;
+}
+
+.stat-card:nth-child(2) {
+    border-left-color: #f59e0b;
+}
+
+.stat-card:nth-child(3) {
+    border-left-color: #16a34a;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+}
+
+.table-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15,23,42,.05);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.table-header h2 {
+    font-size: 20px;
+    color: #1e3a8a;
+}
+
+.search-box {
+    width: 280px;
+    max-width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+}
+
+thead {
+    background: #eff6ff;
+}
+
+th {
+    padding: 16px 13px;
+    text-align: left;
+    color: #1e40af;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 17px 13px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    color: #475569;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.shipment-name {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.tracking {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.dispatched {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.in-transit {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delivered {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.edit-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #94a3b8;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .table-card {
+        padding: 15px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>🚚 Logistics Management</h1>
+            <p>Manage shipments, transportation and delivery operations.</p>
+        </div>
+
+        <a href="/logistics/add/" class="add-btn">
+            + Add New Shipment
+        </a>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Shipments</p>
+            <h2>{{ shipments|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>In Transit</p>
+            <h2>{{ in_transit_count|default:"0" }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Delivered</p>
+            <h2>{{ delivered_count|default:"0" }}</h2>
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <div class="table-header">
+            <h2>Shipment Records</h2>
+
+            <input type="text"
+                   id="searchInput"
+                   class="search-box"
+                   placeholder="🔍 Search shipments...">
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="shipmentTable">
+
+                <thead>
+                    <tr>
+                        <th>Shipment Name</th>
+                        <th>Tracking Number</th>
+                        <th>Transport Mode</th>
+                        <th>Source</th>
+                        <th>Destination</th>
+                        <th>Dispatch Date</th>
+                        <th>Expected Delivery</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for shipment in shipments %}
+
+                    <tr>
+                        <td class="shipment-name">{{ shipment.shipment_name }}</td>
+                        <td class="tracking">{{ shipment.tracking_number }}</td>
+                        <td>{{ shipment.transport_mode }}</td>
+                        <td>{{ shipment.source }}</td>
+                        <td>{{ shipment.destination }}</td>
+                        <td>{{ shipment.dispatch_date|date:"d M Y" }}</td>
+                        <td>{{ shipment.expected_delivery|date:"d M Y" }}</td>
+
+                        <td>
+                            {% if shipment.status == "Pending" %}
+                                <span class="status pending">Pending</span>
+                            {% elif shipment.status == "Dispatched" %}
+                                <span class="status dispatched">Dispatched</span>
+                            {% elif shipment.status == "In Transit" %}
+                                <span class="status in-transit">In Transit</span>
+                            {% elif shipment.status == "Delivered" %}
+                                <span class="status delivered">Delivered</span>
+                            {% elif shipment.status == "Cancelled" %}
+                                <span class="status cancelled">Cancelled</span>
+                            {% else %}
+                                <span class="status">{{ shipment.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="actions">
+                                <a href="/logistics/edit/{{ shipment.id }}/"
+                                   class="action-btn edit-btn">✏ Edit</a>
+
+                                <a href="/logistics/delete/{{ shipment.id }}/"
+                                   class="action-btn delete-btn">🗑 Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No shipment records found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <a href="/" class="back-link">← Back to Dashboard</a>
+
+    <div class="footer">
+        Digital Supply Chain Management System
+    </div>
+
+</div>
+
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let searchValue = this.value.toLowerCase();
+
+    document.querySelectorAll("#shipmentTable tbody tr").forEach(function(row) {
+        row.style.display = row.innerText.toLowerCase().includes(searchValue) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
+
+

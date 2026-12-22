@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background: #f3f6fb; padding: 30px; color: #1e293b; }
+        .container { max-width: 1200px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px; }
+        h1 { font-size: 28px; }
+        .header p { color: #64748b; margin-top: 7px; }
+        .btn { display: inline-block; padding: 11px 18px; background: #2563eb; color: white; text-decoration: none; border-radius: 7px; margin: 3px; }
+        .back { background: #475569; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-bottom: 25px; }
+        .card { background: white; padding: 22px; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,.05); }
+        .card p { color: #64748b; font-size: 14px; margin-bottom: 12px; }
+        .card h2 { font-size: 27px; }
+        .blue { border-left: 5px solid #2563eb; }
+        .green { border-left: 5px solid #16a34a; }
+        .orange { border-left: 5px solid #f59e0b; }
+        .red { border-left: 5px solid #dc2626; }
+        .table-container { background: white; padding: 22px; border-radius: 12px; overflow-x: auto; }
+        .table-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; }
+        input { padding: 10px; border: 1px solid #cbd5e1; border-radius: 7px; min-width: 220px; }
+        table { width: 100%; border-collapse: collapse; min-width: 850px; }
+        th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        th { background: #f8fafc; color: #475569; }
+        .status { padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .available { background: #dcfce7; color: #15803d; }
+        .low-stock { background: #fef3c7; color: #b45309; }
+        .out-of-stock { background: #fee2e2; color: #b91c1c; }
+        .edit { color: #2563eb; text-decoration: none; margin-right: 10px; }
+        .delete { color: #dc2626; text-decoration: none; }
+        .empty { text-align: center; padding: 35px; color: #64748b; }
+        @media(max-width: 600px) { body { padding: 15px; } h1 { font-size: 23px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>Inventory Management</h1>
+            <p>Manage stock, warehouse items and inventory levels.</p>
+        </div>
+        <div>
+            <a href="/inventory/add/" class="btn">+ Add Inventory</a>
+            <a href="/" class="btn back">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="card blue">
+            <p>Total Inventory Items</p>
+            <h2>{{ records|length }}</h2>
+        </div>
+        <div class="card green">
+            <p>Available Stock</p>
+            <h2>{{ available_count }}</h2>
+        </div>
+        <div class="card orange">
+            <p>Low Stock</p>
+            <h2>{{ low_stock_count }}</h2>
+        </div>
+        <div class="card red">
+            <p>Out of Stock</p>
+            <h2>{{ out_of_stock_count }}</h2>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="table-header">
+            <h2>Inventory Records</h2>
+            <input type="text" id="searchInput" placeholder="Search inventory...">
+        </div>
+
+        <table id="inventoryTable">
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Unit</th>
+                    <th>Warehouse</th>
+                    <th>Minimum Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in records %}
+                <tr>
+                    <td>{{ item.item_name }}</td>
+                    <td>{{ item.category }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unit }}</td>
+                    <td>{{ item.warehouse }}</td>
+                    <td>{{ item.minimum_stock }}</td>
+                    <td>
+                        <span class="status {{ item.status|slugify }}">
+                            {{ item.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <a class="edit" href="/inventory/edit/{{ item.id }}/">Edit</a>
+                        <a class="delete" href="/inventory/delete/{{ item.id }}/">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty">No inventory records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    document.querySelectorAll("#inventoryTable tbody tr").forEach(function(row) {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+</body>
+</html>
+

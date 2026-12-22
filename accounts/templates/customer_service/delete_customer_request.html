@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Customer Request</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 450px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        button {
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #172554;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Delete Customer Request</h1>
+
+    <p>Are you sure you want to delete this customer request?</p>
+
+    <h3>{{ record.subject }}</h3>
+
+    <p>Customer: {{ record.customer_name }}</p>
+
+    <p>Email: {{ record.email }}</p>
+
+    <p>Request Type: {{ record.request_type }}</p>
+
+    <p>Status: {{ record.status }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <br>
+
+    <a href="/customer-service/">Cancel</a>
+
+</div>
+
+</body>
+</html>

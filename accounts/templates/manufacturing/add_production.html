@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Production</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        form {
+            background: white;
+            padding: 25px;
+            width: 400px;
+            border-radius: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 9px;
+            margin-top: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #172554;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #172554;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Add New Production</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Product Name:</label>
+        <input type="text" name="product_name" required>
+
+        <br><br>
+
+        <label>Raw Material:</label>
+        <input type="text" name="raw_material" required>
+
+        <br><br>
+
+        <label>Required Quantity:</label>
+        <input type="number" name="required_quantity"
+               step="0.01" min="0" required>
+
+        <br><br>
+
+        <label>Production Quantity:</label>
+        <input type="number" name="production_quantity"
+               step="0.01" min="0" required>
+
+        <br><br>
+
+        <label>Start Date:</label>
+        <input type="date" name="start_date" required>
+
+        <br><br>
+
+        <label>Expected Completion:</label>
+        <input type="date" name="expected_completion" required>
+
+        <br><br>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="Planned">Planned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Save Production</button>
+
+    </form>
+
+    <br>
+
+    <a href="/manufacturing/">Back to Manufacturing</a>
+
+</body>
+</html>
+

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Purchase Order</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            color: #263449;
+        }
+        .container {
+            max-width: 550px;
+            margin: 80px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0001;
+            text-align: center;
+        }
+        h1 { color: #c0392b; }
+        .details {
+            background: #f5f7fa;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+            line-height: 2;
+        }
+        button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .cancel {
+            display: inline-block;
+            margin-left: 12px;
+            color: #167dce;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Delete Purchase Order</h1>
+    <p>Are you sure you want to delete this purchase order?</p>
+
+    <div class="details">
+        <strong>Item:</strong> {{ record.item_name }}<br>
+        <strong>Supplier:</strong> {{ record.supplier_name }}<br>
+        <strong>Quantity:</strong> {{ record.quantity }}<br>
+        <strong>Total Amount:</strong> ₹{{ record.total_amount }}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a class="cancel" href="{% url 'procurement_list' %}">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
+

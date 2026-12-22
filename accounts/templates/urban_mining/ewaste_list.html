@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Urban Mining Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #15803d;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .edit-btn {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .delete-btn {
+            color: #dc2626;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Urban Mining Management</h1>
+
+<a class="add-btn" href="/urban-mining/add/">
+    + Add E-Waste Collection
+</a>
+
+<br><br>
+
+<table>
+
+    <tr>
+        <th>Source Name</th>
+        <th>Waste Type</th>
+        <th>Quantity (kg)</th>
+        <th>Recovered Material</th>
+        <th>Recovered Quantity (kg)</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Collection Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for record in records %}
+
+    <tr>
+        <td>{{ record.source_name }}</td>
+        <td>{{ record.waste_type }}</td>
+        <td>{{ record.quantity }}</td>
+        <td>{{ record.recovered_material }}</td>
+        <td>{{ record.recovered_quantity }}</td>
+        <td>{{ record.location }}</td>
+        <td>{{ record.status }}</td>
+        <td>{{ record.collection_date }}</td>
+
+        <td>
+            <a class="edit-btn"
+               href="{% url 'edit_ewaste' record.id %}">
+                Edit
+            </a>
+
+            <a class="delete-btn"
+               href="{% url 'delete_ewaste' record.id %}">
+                Delete
+            </a>
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="9">
+            No e-waste collections registered yet.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
+

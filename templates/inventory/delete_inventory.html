@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Inventory</title>
+</head>
+<body>
+
+    <h1>Delete Inventory</h1>
+
+    <p>Are you sure you want to delete this inventory record?</p>
+
+    <h3>{{ record.item_name }}</h3>
+
+    <p>Category: {{ record.category }}</p>
+    <p>Quantity: {{ record.quantity }} {{ record.unit }}</p>
+    <p>Warehouse: {{ record.warehouse }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <br>
+
+    <a href="/inventory/">Cancel</a>
+
+</body>
+</html>
+

@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Purchase Order</title>
+</head>
+<body>
+
+    <h1>Delete Purchase Order</h1>
+
+    <p>Are you sure you want to delete this purchase order?</p>
+
+    <h3>{{ record.item_name }}</h3>
+
+    <p>Supplier: {{ record.supplier_name }}</p>
+    <p>Quantity: {{ record.quantity }}</p>
+    <p>Total Amount: {{ record.total_amount }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <br>
+
+    <a href="/procurement/">Cancel</a>
+
+</body>
+</html>
